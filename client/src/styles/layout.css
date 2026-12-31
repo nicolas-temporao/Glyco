@@ -1,0 +1,132 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f8;
+}
+
+.sidebar {
+  width: 202px;
+  flex-shrink: 0;
+  background-color: #0c2231;
+  color: white;
+  padding: 2rem 1.1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-title {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font-size: 1.85rem;
+  padding-left: 1rem;
+  color: white;
+  letter-spacing: -0.03em;
+}
+
+.sidebar-button {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent;
+  color: #d1d5db;
+  font-size: 1rem;
+  font-weight: 500;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar-button:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-button.active {
+  background-color: #146f71;
+  color: white;
+  font-weight: 700;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+}
+
+@media (max-width: 760px) {
+  .app-layout {
+    display: block;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: sticky;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+  }
+  .sidebar-title {
+    margin: 0 0.75rem 0 0;
+    padding-left: 0;
+    align-self: center;
+  }
+  .sidebar-button {
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+    padding: 0.65rem 0.8rem;
+  }
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
+}
+.sidebar-title::after {
+  content: ".";
+  color: #4de1c3;
+}
+.sidebar-button:focus-visible,
+button:focus-visible {
+  outline: 3px solid #139891;
+  outline-offset: 2px;
+}
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.simulation-disclaimer {
+  color: var(--chart-tick);
+  font-size: 0.9rem;
+}
+html[data-theme="dark"] .metrics-row .glucose-circle {
+  background: transparent;
+}
+html[data-theme="dark"] .metrics-row .current-reading-info h2 {
+  color: white;
+}
+html[data-theme="dark"] .range-button.active {
+  background: #14716b;
+  color: white;
+}
+html[data-theme="dark"] .chart-event-badge {
+  color: #1f2937;
+}
+@media (max-width: 560px) {
+  .sidebar-title {
+    display: none;
+  }
+  .sidebar {
+    padding-inline: 0.5rem;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .sidebar-button {
+    font-size: 0.86rem;
+    padding-inline: 0.45rem;
+  }
+}

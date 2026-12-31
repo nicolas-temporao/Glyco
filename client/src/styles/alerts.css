@@ -1,0 +1,160 @@
+.alerts-container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.alerts-header {
+  margin-bottom: 2rem;
+}
+
+.alerts-title {
+  margin: 0;
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #111827;
+}
+
+.alerts-description {
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.alerts-card {
+  background-color: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eef2f7;
+}
+
+.alerts-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.alerts-card-header h2 {
+  margin: 0;
+}
+
+.alerts-count {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background-color: #111827;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.alerts-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+  border: 1px dashed #d1d5db;
+  border-radius: 14px;
+}
+
+.alerts-empty p {
+  margin: 0 0 0.25rem;
+  color: #111827;
+  font-weight: 700;
+}
+
+.alerts-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+.alert-item-low {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.alert-item-high {
+  background-color: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.alert-message {
+  margin: 0;
+  font-weight: 800;
+  color: #111827;
+}
+
+.alert-time {
+  margin-top: 0.25rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.alert-value-block {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.alert-value {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #111827;
+  line-height: 1;
+}
+
+.alert-unit {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+.alert-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.alert-active {
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: #111827;
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.alert-context {
+  margin: 0.55rem 0 0;
+  color: #6b7280;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.alert-related {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(107, 114, 128, 0.2);
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+.alert-related strong {
+  color: #111827;
+}
+.alert-related span {
+  text-transform: capitalize;
+}
