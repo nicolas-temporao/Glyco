@@ -4,6 +4,15 @@ import type { HealthEvent } from "./types/event";
 import type { Reading } from "./types/reading";
 import type { DemoScenario, SimulationResponse } from "./types/scenario";
 import type { Preferences } from "./types/preferences";
+import {
+  LayoutDashboard,
+  ChartNoAxesCombined,
+  Bell,
+  CalendarDays,
+  Settings2,
+  FlaskConical,
+  Activity,
+} from "lucide-react";
 import "./styles/layout.css";
 
 type ActivePage = "home" | "insights" | "alerts" | "events" | "settings";
@@ -67,7 +76,7 @@ function App() {
   const [status, setStatus] = useState<ConnectionStatus>("loading");
   const [refreshKey, setRefreshKey] = useState(0);
   const [range, setRange] = useState<Range>(24);
-  const [scenario, setScenario] = useState<DemoScenario>("meal-spike");
+  const [scenario, setScenario] = useState<DemoScenario>("variable");
   const [scenarioSeed, setScenarioSeed] = useState(1842);
   const [scenarioNarrative, setScenarioNarrative] = useState("");
   const [scenarioEvents, setScenarioEvents] = useState<HealthEvent[]>([]);
@@ -150,31 +159,51 @@ function App() {
     setScenarioSeed(values[0] || 1);
   };
 
-  const navItems: { id: ActivePage; label: string }[] = [
-    { id: "home", label: "Dashboard" },
-    { id: "insights", label: "Insights" },
-    { id: "alerts", label: "Alerts" },
-    { id: "events", label: "Events" },
-    { id: "settings", label: "Settings" },
-  ];
+  const navItems = [
+    { id: "home", label: "Dashboard", Icon: LayoutDashboard },
+    { id: "insights", label: "Insights", Icon: ChartNoAxesCombined },
+    { id: "alerts", label: "Alerts", Icon: Bell },
+    { id: "events", label: "Events", Icon: CalendarDays },
+    { id: "settings", label: "Settings", Icon: Settings2 },
+  ] as const;
 
   return (
     <main className="app-layout">
       <aside className="sidebar">
-        <h2 className="sidebar-title">Glyco</h2>
-
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => setActivePage(item.id)}
-            className={`sidebar-button ${activePage === item.id ? "active" : ""}`}
-            aria-current={activePage === item.id ? "page" : undefined}
-          >
-            {item.label}
-          </button>
-        ))}
+        <div className="brand">
+          <span>
+            <Activity size={25} strokeWidth={2.5} />
+          </span>
+          Glyco
+        </div>
+        <nav aria-label="Main navigation">
+          {navItems.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              onClick={() => {
+                setActivePage(id);
+                window.scrollTo(0, 0);
+              }}
+              className="sidebar-button"
+              aria-current={activePage === id ? "page" : undefined}
+            >
+              <Icon size={20} />
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div className="demo-info">
+          <strong>
+            <FlaskConical size={17} />
+            Simulation mode
+          </strong>
+          <span>
+            Fictional data only.
+            <br />
+            No sensor connected.
+          </span>
+        </div>
       </aside>
-
       <section className="main-content">
         <Suspense
           fallback={
@@ -213,7 +242,6 @@ function App() {
               lowThreshold={lowThreshold}
               highThreshold={highThreshold}
               scenario={scenario}
-              narrative={scenarioNarrative}
               unit={preferences.unit}
             />
           )}

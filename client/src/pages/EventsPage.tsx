@@ -1,3 +1,4 @@
+import EventIcon from "../components/EventIcon";
 import { useState } from "react";
 import type { HealthEvent, HealthEventType } from "../types/event";
 import { validateEvent } from "../utils/events";
@@ -113,7 +114,8 @@ function EventsPage({ events, scenarioEvents, setEvents }: EventsPageProps) {
         <h1 className="events-title">Events</h1>
 
         <p className="events-description">
-          Log meals, insulin, and exercise events to track glucose context.
+          Log simulated meals, insulin and exercise. Your entries stay in this
+          browser.
         </p>
       </div>
 
@@ -269,7 +271,7 @@ function EventsPage({ events, scenarioEvents, setEvents }: EventsPageProps) {
         {/* Events List */}
         <div className="events-list-card">
           <div className="events-list-header">
-            <h2>Recent Events</h2>
+            <h2>Recent events</h2>
 
             <span className="events-count">{displayedEvents.length}</span>
           </div>
@@ -289,7 +291,8 @@ function EventsPage({ events, scenarioEvents, setEvents }: EventsPageProps) {
                   >
                     <div>
                       <p className="event-type">
-                        {event.type.toUpperCase()}
+                        <EventIcon type={event.type} />
+                        {event.type}
                         {generated && (
                           <span className="event-generated">Generated</span>
                         )}

@@ -41,7 +41,7 @@ function AlertsPage({
 
       <div className="alerts-card">
         <div className="alerts-card-header">
-          <h2>Glucose Episodes</h2>
+          <h2>Glucose episodes</h2>
           <span className="alerts-count">{episodes.length}</span>
         </div>
 
@@ -74,11 +74,6 @@ function AlertsPage({
                       {formatReadingTime(episode.end)} ·{" "}
                       {episode.durationMinutes} minutes
                     </p>
-                    <p className="alert-context">
-                      {episode.type === "low"
-                        ? "Lowest reading"
-                        : "Peak reading"}
-                    </p>
                     {relatedEvents.length > 0 && (
                       <div className="alert-related">
                         <strong>Nearby events</strong>
@@ -94,6 +89,12 @@ function AlertsPage({
                   </div>
 
                   <div className="alert-value-block">
+                    {" "}
+                    <p className="alert-context">
+                      {episode.type === "low"
+                        ? "Lowest reading"
+                        : "Peak reading"}
+                    </p>
                     <span className="alert-value">
                       {formatGlucoseValue(episode.extreme, unit)}
                     </span>

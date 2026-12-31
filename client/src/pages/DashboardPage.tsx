@@ -1,7 +1,8 @@
 import CurrentReadingCard from "../components/CurrentReadingCard";
 import SummaryCards from "../components/SummaryCards";
 import QuickAddEvent from "../components/QuickAddEvent";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useRef } from "react";
+import { CalendarDays, Plus, RefreshCw, X, FlaskConical } from "lucide-react";
 import type { HealthEvent } from "../types/event";
 import type { Reading } from "../types/reading";
 import type { DemoScenario } from "../types/scenario";
@@ -53,6 +54,7 @@ function DashboardPage({
   lowThreshold,
   highThreshold,
 }: DashboardPageProps) {
+  const dialog = useRef<HTMLDialogElement>(null);
   const average = getAverage(filteredReadings);
   const lowest = getLowest(filteredReadings);
   const highest = getHighest(filteredReadings);
@@ -65,47 +67,85 @@ function DashboardPage({
   return (
     <div className="dashboard-container">
       <div className="dashboard-header">
-        <h1 className="dashboard-title">Glucose overview</h1>
-        <div className={`connection-status connection-${status}`} role="status">
-          {status === "loading" && "Loading glucose data…"}
-          {status === "connected" && "Simulated data · No sensor connected"}
-          {status === "error" && (
-            <>
-              Unable to load glucose data.{" "}
-              <button onClick={onRetry}>Retry</button>
-            </>
-          )}
+        <div>
+          <h1>Glucose overview</h1>
+          <div className="connection-status" role="status">
+            {status === "loading" && "Loading simulation…"}
+            {status === "connected" && latestReading && (
+              <>
+                <CalendarDays size={16} />
+                {new Date(latestReading.timestamp).toLocaleDateString("en-CA", {
+                  weekday: "short",
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+                <span>Simulated data</span>
+              </>
+            )}
+            {status === "error" && (
+              <>
+                Could not update simulation.{" "}
+                <button onClick={onRetry}>Retry</button>
+              </>
+            )}
+          </div>
+        </div>
+        <div className="tools">
+          <div className="scenario-control">
+            <FlaskConical size={17} />
+            <select
+              value={scenario}
+              onChange={(e) => setScenario(e.target.value as DemoScenario)}
+              aria-label="Choose demo scenario"
+              aria-describedby="scenario-description"
+            >
+              {demoScenarios.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <p id="scenario-description" className="sr-only">
+              {scenarioNarrative}
+            </p>
+          </div>
+          <button
+            onClick={onGenerateScenario}
+            className="square"
+            aria-label="New sample"
+            title="Generate another simulation"
+          >
+            <RefreshCw size={17} />
+          </button>
+          <button
+            className="primary"
+            onClick={() => dialog.current?.showModal()}
+            aria-haspopup="dialog"
+          >
+            <Plus size={18} />
+            Add event
+          </button>
         </div>
       </div>
-
-      <section className="scenario-control" aria-labelledby="scenario-title">
-        <div>
-          <h2 id="scenario-title">
-            Demo scenario <span>#{scenarioSeed}</span>
-          </h2>
-          <p>
-            {scenarioNarrative ||
-              demoScenarios.find((item) => item.id === scenario)?.description}
-          </p>
-        </div>
-        <div className="scenario-actions">
-          <select
-            value={scenario}
-            onChange={(event) =>
-              setScenario(event.target.value as DemoScenario)
-            }
-            aria-label="Choose demo scenario"
+      <dialog
+        ref={dialog}
+        aria-labelledby="quick-add-title"
+        onClick={(event) => {
+          if (event.target === dialog.current) dialog.current.close();
+        }}
+      >
+        <div className="modal-content">
+          <button
+            className="square close"
+            onClick={() => dialog.current?.close()}
+            aria-label="Close event form"
           >
-            {demoScenarios.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-          <button onClick={onGenerateScenario}>New sample</button>
+            <X size={18} />
+          </button>
+          <QuickAddEvent onAdd={onAddEvent} />
         </div>
-      </section>
-
+      </dialog>
       {status === "loading" && filteredReadings.length === 0 && (
         <div className="dashboard-loading" aria-label="Loading dashboard">
           <div />
@@ -126,12 +166,16 @@ function DashboardPage({
         <>
           <div className="metrics-row">
             <CurrentReadingCard
+              readings={filteredReadings}
               reading={latestReading}
               lowThreshold={lowThreshold}
               highThreshold={highThreshold}
               unit={unit}
             />
             <SummaryCards
+              readings={filteredReadings}
+              lowThreshold={lowThreshold}
+              highThreshold={highThreshold}
               average={average}
               lowest={lowest}
               highest={highest}
@@ -140,29 +184,12 @@ function DashboardPage({
             />
           </div>
 
-          <div className="range-section">
-            <p className="range-label">Time window</p>
-
-            <div className="range-buttons">
-              {[3, 6, 12, 24].map((selectedRange) => (
-                <button
-                  key={selectedRange}
-                  aria-pressed={range === selectedRange}
-                  onClick={() => setRange(selectedRange as 3 | 6 | 12 | 24)}
-                  className={`range-button ${
-                    range === selectedRange ? "active" : ""
-                  }`}
-                >
-                  {selectedRange}h
-                </button>
-              ))}
-            </div>
-          </div>
-
           <Suspense
             fallback={<div className="chart-loading">Loading chart…</div>}
           >
             <GlucoseChartCard
+              range={range}
+              setRange={setRange}
               key={scenario + scenarioSeed}
               readings={filteredReadings}
               events={events}
@@ -171,10 +198,16 @@ function DashboardPage({
               unit={unit}
             />
           </Suspense>
-          <QuickAddEvent onAdd={onAddEvent} />
+
+          <div className="scenario-note">
+            <FlaskConical size={19} />
+            <div>
+              <strong>Simulation {scenarioSeed}</strong>
+              <p>{scenarioNarrative}</p>
+            </div>
+          </div>
           <p className="simulation-disclaimer">
-            Fictional data for exploring patterns. Do not use for medical
-            decisions.
+            For exploration only. Do not use for medical decisions.
           </p>
         </>
       )}

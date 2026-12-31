@@ -46,17 +46,19 @@ function QuickAddEvent({ onAdd }: Props) {
     <section className="quick-add" aria-labelledby="quick-add-title">
       <div className="quick-add-heading">
         <div>
-          <h2 id="quick-add-title">Quick add event</h2>
-          <p>Log context without leaving the dashboard.</p>
+          <h2 id="quick-add-title">Add event</h2>
+          <p>Use fictional values for this simulation.</p>
         </div>
         <div className="quick-add-types">
           {(["meal", "insulin", "exercise"] as HealthEventType[]).map(
             (item) => (
               <button
                 key={item}
+                aria-pressed={type === item}
                 className={type === item ? "active" : ""}
                 onClick={() => {
                   setType(item);
+                  setValue("");
                   setMessage("");
                 }}
               >

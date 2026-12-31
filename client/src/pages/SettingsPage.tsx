@@ -1,3 +1,4 @@
+import { Sun, Moon, Monitor } from "lucide-react";
 import { useState } from "react";
 import type {
   ColorTheme,
@@ -87,6 +88,7 @@ function SettingsPage({
           {(["mmol/L", "mg/dL"] as GlucoseUnit[]).map((unit) => (
             <button
               key={unit}
+              aria-pressed={preferences.unit === unit}
               className={preferences.unit === unit ? "active" : ""}
               onClick={() => changeUnit(unit)}
             >
@@ -176,11 +178,18 @@ function SettingsPage({
           {(["light", "dark", "system"] as ColorTheme[]).map((theme) => (
             <button
               key={theme}
+              aria-pressed={preferences.theme === theme}
               className={preferences.theme === theme ? "active" : ""}
               onClick={() => changeTheme(theme)}
             >
               <span>
-                {theme === "light" ? "☀" : theme === "dark" ? "☾" : "◐"}
+                {theme === "light" ? (
+                  <Sun size={20} />
+                ) : theme === "dark" ? (
+                  <Moon size={20} />
+                ) : (
+                  <Monitor size={20} />
+                )}
               </span>
               {theme}
             </button>

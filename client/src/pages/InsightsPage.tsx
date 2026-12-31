@@ -1,3 +1,4 @@
+import EventIcon from "../components/EventIcon";
 import type { HealthEvent } from "../types/event";
 import type { Reading } from "../types/reading";
 import type { DemoScenario } from "../types/scenario";
@@ -18,7 +19,6 @@ type Props = {
   lowThreshold: number;
   highThreshold: number;
   scenario: DemoScenario;
-  narrative: string;
   unit: GlucoseUnit;
 };
 
@@ -28,7 +28,6 @@ function InsightsPage({
   lowThreshold,
   highThreshold,
   scenario,
-  narrative,
   unit,
 }: Props) {
   const episodes = getEpisodes(readings, lowThreshold, highThreshold);
@@ -45,10 +44,10 @@ function InsightsPage({
   return (
     <div className="insights-container">
       <header className="insights-header">
-        <h1>Daily Insights</h1>
+        <h1>Daily insights</h1>
         <p>
-          Explore the <strong>{scenarioLabel}</strong> demo. {narrative} These
-          observations describe synthetic data and are not medical advice.
+          <strong>{scenarioLabel}</strong> · Last 24 hours of simulated
+          readings.
         </p>
       </header>
 
@@ -84,16 +83,14 @@ function InsightsPage({
         <section className="insight-card">
           <h2>Event observations</h2>
           <p className="insight-method">
-            Measured changes use a transparent window based on event type: 90
-            minutes for meals, 150 for rapid insulin and exercise, and 240 for
-            long-acting insulin. They show association, not medical causation.
+            Changes over 90 min after meals, 150 min after exercise or rapid
+            insulin, and 240 min after long-acting insulin. Timing doesn’t imply
+            causation.
           </p>
           {observations.length ? (
             observations.map(({ event, text }) => (
               <div className="observation" key={event.id}>
-                <span className={`observation-icon ${event.type}`}>
-                  {event.type.slice(0, 1).toUpperCase()}
-                </span>
+                <EventIcon type={event.type} />
                 <div>
                   <strong>
                     {event.type} · {formatReadingTime(event.timestamp)}
